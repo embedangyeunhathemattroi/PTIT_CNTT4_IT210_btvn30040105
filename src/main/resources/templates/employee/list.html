@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Department</th>
+        <th>Avatar</th>
+    </tr>
+
+    <tr th:each="e : ${employees}">
+        <td th:text="${e.name}"></td>
+        <td th:text="${e.age}"></td>
+        <td th:text="${e.department.name}"></td>
+
+        <td>
+            <img th:if="${e.avatar != null}"
+                 th:src="@{'/uploads/' + ${e.avatar}}"
+                 width="80"/>
+
+            <img th:if="${e.avatar == null}"
+                 src="/images/default.png"
+                 width="80"/>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
